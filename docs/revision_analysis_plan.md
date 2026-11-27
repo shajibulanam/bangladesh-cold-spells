@@ -171,3 +171,17 @@ All results are reported whatever their outcome: in the main text or in the Supp
    - Inside each training fold of the nested 66-candidate screen, candidates are tested with likelihood-ratio tests, followed by Benjamini–Hochberg q < 0.05.
    - The selection rules are those of the published nested validation: DTR is skipped, and a candidate correlated |r| > 0.8 with an already selected, stronger predictor is skipped.
    - Likelihood-ratio tests replace bootstrap tests here because a bootstrap test for each candidate in each fold would need about 22 million model fits.
+3. **27 November 2026: clarification, recorded before the budget and trajectory analyses were run.**
+   - The item-4 budget criterion compares the terms as **anomalies** from their 1991–2020 calendar-day climatology (±7 days), because the question is what drives the warming relative to normal. The total (not anomaly) terms are reported as well.
+   - The trajectory release points are the integer-degree grid points that fall inside the Bangladesh boundary.
+   - In the trajectory comparison, the onset and null fractions are paired by event. Each onset is compared with the mean of its own three null releases, and the bootstrap resamples the winters of the onsets.
+4. **27 November 2026: deviation in data handling, recorded before any analysis of the new ERA5 data was run.**
+   - *Why:* ECMWF's October 2026 Data Stores announcement asks users to submit requests sequentially rather than in parallel or in large batches, and single requests were waiting hours in the queue.
+   - *What changed:* the 27b download was restructured into 16 sequential requests.
+     - The 6-hourly fields are retrieved as GRIB in 3-year blocks and split locally into per-winter netCDF files.
+     - They cover 8 pressure levels (1000, 925, 850, 775, 700, 600, 500 and 400 hPa) over 10–45°N, 50–105°E, instead of 11 levels over 5–50°N, 40–110°E.
+     - The holdout fields come in a single request.
+   - *Consequences:*
+     - In the budget, the 850-hPa vertical temperature gradient is a centred difference between 925 and 775 hPa, instead of 900 and 800 hPa.
+     - Trajectories cannot rise above 400 hPa and are stopped (flagged "domain") at the smaller domain boundary.
+     - Items 4 and 5 are otherwise unchanged.
