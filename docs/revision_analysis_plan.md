@@ -161,6 +161,13 @@ Every model adjusts for the same baseline terms: log event age, day of season, t
 
 All results are reported whatever their outcome: in the main text or in the Supplement.
 
-## Deviations
+## Deviations and clarifications
 
-None so far.
+1. **27 November 2026: clarification, recorded before any Step 27 analysis was run.**
+   - *The problem:* the in-sample log-likelihood gain of a nested model can never be negative. The item-2 rule "bootstrap 95% interval of the log-likelihood gain above 0" would therefore be met trivially.
+   - *The fix:* the gain is evaluated out of sample. In each winter-block bootstrap replicate, both models are fitted on the in-bag winters, and their mean log-likelihood per risk-set day is compared on the out-of-bag winters.
+   - *Also reported:* the in-sample likelihood-ratio test and AIC.
+2. **27 November 2026: clarification, recorded before any Step 27 analysis was run.**
+   - Inside each training fold of the nested 66-candidate screen, candidates are tested with likelihood-ratio tests, followed by Benjamini–Hochberg q < 0.05.
+   - The selection rules are those of the published nested validation: DTR is skipped, and a candidate correlated |r| > 0.8 with an already selected, stronger predictor is skipped.
+   - Likelihood-ratio tests replace bootstrap tests here because a bootstrap test for each candidate in each fold would need about 22 million model fits.
